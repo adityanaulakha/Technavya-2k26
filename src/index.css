@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-retro: 'Press Start 2P', system-ui, sans-serif;
+  --font-modern: 'Orbitron', system-ui, sans-serif;
+
+  --color-retro-bg: #0a0a0a;
+  --color-retro-primary: #39ff14;
+  --color-retro-secondary: #ff00ff;
+  --color-retro-accent: #00f3ff;
+  
+  --animate-blink: blink 1s step-end infinite;
+  --animate-glitch: glitch 1s linear infinite;
+  --animate-scanline: scanline 8s linear infinite;
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes glitch {
+    2%, 64% { transform: translate(2px,0) skew(0deg); }
+    4%, 60% { transform: translate(-2px,0) skew(0deg); }
+    62% { transform: translate(0,0) skew(5deg); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+/* Global Styles */
+body {
+  background-color: var(--color-retro-bg);
+  color: white;
+  font-family: var(--font-modern);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-retro-primary);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-retro-secondary);
+}
+
+@theme {
+  --font-retro: "Press Start 2P", system-ui, sans-serif;
+  --font-modern: "Orbitron", system-ui, sans-serif;
+
+  --color-retro-bg: #0a0a0a;
+  --color-retro-primary: #39ff14; /* Neon Green */
+  --color-retro-secondary: #ff00ff; /* Magenta */
+  
+  --color-modern-bg: #050510;
+  --color-modern-primary: #00f3ff; /* Cyan */
+  --color-modern-secondary: #bc13fe; /* Neon Purple */
+  --color-modern-accent: #ff2a6d; /* Red/Pink */
+}
+
+:root {
+  font-family: var(--font-modern);
+  background-color: var(--color-retro-bg);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-retro-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-modern-primary);
+}
